@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Субсидия ЖКХ | Нео-стиль | Многодетным семьям</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 20px; /* ≥18pt */
+            line-height: 1.5;
+            background: radial-gradient(circle at 10% 30%, #0a0f1f, #03060c);
+            color: #eef4ff;
+            scroll-behavior: smooth;
+        }
+
+        /* нео-современные акценты, контрастность */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFFFFF, #B3E4FF, #9F7EFF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2.2rem;
+            border-left: 6px solid #FF4D6D;
+            padding-left: 1.2rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+        h3 {
+            font-size: 1.7rem;
+            margin: 1rem 0;
+        }
+
+        /* необычный навбар — глейз + неон */
+        .nav-bar {
+            background: rgba(10, 20, 35, 0.75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 77, 109, 0.3);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.3rem;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .nav-bar a:hover {
+            background: #FF4D6D;
+            color: #0a0f1f;
+            border-color: #FF4D6D;
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #FF4D6D;
+        }
+
+        /* карточки — стеклянный морфизм, нео-футуризм */
+        .card, .checklist-card, .calc-card, .doc-table-wrapper, .myth-card, .step-card, .glass-panel {
+            background: rgba(20, 30, 45, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 40px -16px black;
+            border-color: rgba(255, 77, 109, 0.5);
+        }
+
+        /* интерактив чек-лист */
+        .question-group {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 40px;
+            padding: 1.3rem;
+            margin: 1rem 0;
+            border-left: 4px solid #FF4D6D;
+        }
+        .q-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.6rem;
+        }
+        .btn {
+            background: rgba(255,255,240,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            color: #f0f3fa;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(105deg, #FF4D6D, #C9184A);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.4);
+        }
+        .btn-primary:hover {
+            transform: scale(0.97);
+            background: linear-gradient(105deg, #FF708D, #E31B5E);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.7);
+        }
+        .btn:hover {
+            background: rgba(255,77,109,0.6);
+            border-color: #FF4D6D;
+        }
+        .result-msg {
+            margin-top: 1rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 32px;
+            padding: 1rem;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,215,0,0.4);
+        }
+
+        /* калькулятор поля */
+        .income-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 80px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .income-row input {
+            flex: 2;
+            background: rgba(255,255,245,0.9);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #0a0f1f;
+            font-weight: 500;
+        }
+        /* таблица документов — нео-таблица */
+        .doc-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(10, 15, 28, 0.6);
+            border-radius: 32px;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .doc-table th {
+            background: rgba(255, 77, 109, 0.25);
+            font-weight: 700;
+            padding: 1rem;
+            font-size: 1rem;
+        }
+        .doc-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* инфографика этапы  */
+        .steps-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+        .step-card {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 1.2rem;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* мифы */
+        .myth-item {
+            background: rgba(0, 0, 0, 0.3);
+            margin-bottom: 1rem;
+            padding: 1rem 1.4rem;
+            border-radius: 40px;
+            border-left: 5px solid #FFB347;
+        }
+        .myth-question {
+            color: #FFB347;
+            font-weight: 800;
+        }
+        .myth-answer {
+            color: #C0F2E6;
+        }
+
+        /* видео */
+        .video-wrapper {
+            border-radius: 44px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px black;
+            border: 2px solid rgba(255,77,109,0.4);
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* QR и контакты */
+        .qr-img {
+            filter: drop-shadow(0 0 8px cyan);
+            background: white;
+            border-radius: 24px;
+            padding: 5px;
+            max-width: 130px;
+        }
+        .footer-contacts {
+            background: linear-gradient(115deg, #0B1120, #151E2C);
+            border-radius: 48px;
+            padding: 2rem;
+            border: 1px solid rgba(255,77,109,0.4);
+            backdrop-filter: blur(8px);
+        }
+        .footer-contacts a {
+            color: #FFA5B9;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px dashed #FF4D6D;
+        }
+
+        /* нео эффекты */
+        .badge {
+            background: rgba(255,77,109,0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        hr {
+            border-color: rgba(255,255,255,0.15);
+            margin: 1rem 0;
+        }
+        @media (max-width: 700px) {
+            body { font-size: 18px; }
+            .container { padding: 1rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.7rem; }
+            .card, .glass-panel { padding: 1.3rem; }
+        }
+        ::selection {
+            background: #FF4D6D;
+            color: #0a0f1f;
+        }
+        button, a, input {
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: 2px solid #FF4D6D;
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <a href="#main">⚡ ГЛАВНАЯ</a>
+    <a href="#pravo">🔍 ПРАВО</a>
+    <a href="#calc">📊 ДОХОД</a>
+    <a href="#docs">📑 ДОКУМЕНТЫ</a>
+    <a href="#where">🗺️ ГДЕ ВЗЯТЬ</a>
+    <a href="#howto">🚀 КАК ПОДАТЬ</a>
+    <a href="#after">⏳ СРОКИ</a>
+    <a href="#myths">🌀 МИФЫ</a>
+    <a href="#contacts">📞 КОНТАКТЫ</a>
+</div>
+
+<main class="container" id="main">
+    <!-- Главная с нео-акцентами -->
+    <section>
+        <h1>✦ СУБСИДИЯ ЖКХ ✦<br><span style="font-size: 2rem;">Многодетным — по праву</span></h1>
+        <p style="font-size: 1.25rem; background: radial-gradient(ellipse at left, #ffffff20, transparent); padding: 1rem; border-radius: 60px;">Цифровой навигатор — без бюрократии. Более 27 000 семей в регионе, более 43% ещё не оформили. <strong>Мы меняем это.</strong></p>
+        <div class="badge">⚡ ФЗ №178-ФЗ | ПП РФ №761 | ПМ 18 742 ₽</div>
+        <div style="margin-top: 1.5rem;">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath fill='%23FF4D6D' d='M20,20 h25 v25 h-25 z M30,30 h5 v5 h-5 z M40,30 h5 v5 h-5 z M30,40 h5 v5 h-5 z M50,20 h25 v25 h-25 z M60,30 h5 v5 h-5 z M70,30 h5 v5 h-5 z M60,40 h5 v5 h-5 z M20,55 h25 v25 h-25 z M30,65 h5 v5 h-5 z M40,65 h5 v5 h-5 z M30,75 h5 v5 h-5 z M55,55 h25 v25 h-25 z M65,65 h5 v5 h-5 z M75,65 h5 v5 h-5 z M65,75 h5 v5 h-5 z'/%3E%3C/svg%3E" alt="QR-код с уникальным дизайном" class="qr-img">
+            <p><small>📱 QR-код ведёт на Госуслуги / памятку. Сканируйте в МФЦ.</small></p>
+        </div>
+    </section>
+
+    <!-- Чек-лист право -->
+    <section id="pravo">
+        <h2>✦ ИМЕЮ ЛИ Я ПРАВО?</h2>
+        <div class="checklist-card">
+            <div class="question-group">
+                <p><strong>👪 Количество детей (многодетная семья: 3+ детей)?</strong></p>
+                <div class="q-buttons">
+                    <button class="btn" data-child="3">✅ Да, 3 и более</button>
+                    <button class="btn" data-child="2">❌ Менее 3</button>
+                </div>
+            </div>
+            <div class="question-group">
+                <p><strong>🏠 Площадь жилья на 1 чел. (норма: кв. до 18 м², дом до 25 м²)</strong></p>
+                <div class="q-buttons">
+                    <button class="btn" data-area="norm">✔ В пределах нормы</button>
+                    <button class="btn" data-area="high">⚠️ Превышает норму</button>
+                </div>
+            </div>
+            <div class="question-group">
+                <p><strong>💰 Доход ниже прожиточного минимума (18 742 ₽ на чел.)?</strong></p>
+                <div class="q-buttons">
+                    <button class="btn" data-income="low">📉 Ниже ПМ</button>
+                    <button class="btn" data-income="high">📈 Выше ПМ</button>
+                </div>
+            </div>
+            <div id="rightResult" class="result-msg">✨ Выберите варианты — узнайте результат ✨</div>
+        </div>
+    </section>
+
+    <!-- Калькулятор дохода -->
+    <section id="calc">
+        <h2>🧮 НЕО-КАЛЬКУЛЯТОР ДОХОДА</h2>
+        <div class="calc-card">
+            <p>Доход семьи за 6 месяцев → среднедушевой сравнивается с ПМ (18 742 ₽).</p>
+            <div class="income-input-group">
+                <div class="income-row">
+                    <label>👥 Число членов семьи:</label>
+                    <input type="number" id="familyCount" value="5" step="1" min="1">
+                </div>
+                <div class="income-row">
+                    <label>💰 Суммарный доход за 6 мес. (₽):</label>
+                    <input type="number" id="totalIncome6m" value="520000" step="5000">
+                </div>
+                <button id="calcIncomeBtn" class="btn btn-primary">⚡ РАССЧИТАТЬ ⚡</button>
+            </div>
+            <div id="incomeResult" class="result-msg"></div>
+            <p><small>🔔 Если вы безработный — встаньте на учёт в ЦЗН. Это не страшно, но добавит поддержку.</small></p>
+        </div>
+    </section>
+
+    <!-- Документы -->
+    <section id="docs">
+        <h2>📄 ДОКУМЕНТЫ + ТАБЛИЦА</h2>
+        <div class="doc-table-wrapper">
+            <table class="doc-table">
+                <thead><tr><th>Документ</th><th>Где взять</th><th>Срок действия</th><th>Пример</th></tr></thead>
+                <tbody>
+                    <tr><td>Заявление</td><td>МФЦ / Госуслуги</td><td>—</td><td>заполнить при подаче</td></tr>
+                    <tr><td>Паспорта + свидетельства о рождении</td><td>ЗАГС, МВД</td><td>до смены</td><td>всех членов семьи</td></tr>
+                    <tr><td>Справка о составе семьи</td><td>УК, МФЦ, паспортный стол</td><td>10-30 дней</td><td>выписка из домовой книги</td></tr>
+                    <tr><td>Выписка ЕГРН</td><td>Росреестр / МФЦ</td><td>30 дней</td><td>подтверждение прав</td></tr>
+                    <tr><td>Квитанции ЖКХ (6 мес.)</td><td>ЕИРЦ / УК</td><td>последние полгода</td><td>без долгов или соглашение</td></tr>
+                    <tr><td>Документы о доходах</td><td>Работодатель, ПФР, ЦЗН</td><td>3 месяца</td><td>2-НДФЛ, справка из ЦЗН</td></tr>
+                </tbody>
+            </table>
+            <p class="badge" style="margin-top: 1rem;">⚠️ Безработный? Встаньте на учёт в ЦЗН — требование закона, но это усилит вашу заявку.</p>
+        </div>
+    </section>
+
+    <section id="where">
+        <h2>🗺️ ГДЕ ВЗЯТЬ КАЖДЫЙ ДОКУМЕНТ?</h2>
+        <div class="card">
+            <ul style="margin-left: 1.5rem; list-style-type: '✨ ';">
+                <li><strong>Справка о составе семьи</strong> → УК, МФЦ или онлайн через Госуслуги</li>
+                <li><strong>Выписка ЕГРН</strong> → Росреестр (МФЦ или онлайн)</li>
+                <li><strong>Платёжные документы</strong> → Личный кабинет ЕИРЦ / УК</li>
+                <li><strong>СНИЛС, ИНН</strong> → ПФР, ФНС (обычно есть в семейном портфолио)</li>
+                <li><strong>Справки о доходах</strong> → Работодатель, ПФР, биржа труда</li>
+            </ul>
+            <p>💡 МФЦ предоставляет услугу «одно окно» — запросите недостающие документы без очередей.</p>
+        </div>
+    </section>
+
+    <!-- 6 этапов инфографика -->
+    <section id="howto">
+        <h2>🚀 6 ЭТАПОВ ПОЛУЧЕНИЯ СУБСИДИИ</h2>
+        <div class="steps-flex">
+            <div class="step-card">🔍 1. Проверка права</div>
+            <div class="step-card">📂 2. Сбор документов</div>
+            <div class="step-card">📉 3. Расчёт дохода</div>
+            <div class="step-card">✍️ 4. Подача заявления</div>
+            <div class="step-card">⏳ 5. Рассмотрение (10 дней)</div>
+            <div class="step-card">💰 6. Зачисление субсидии</div>
+        </div>
+        <p class="badge">Субсидия назначается на 6 месяцев, затем — повторное подтверждение доходов. Можно через Госуслуги.</p>
+    </section>
+
+    <section id="after">
+        <h2>⏱️ ЧТО ПОСЛЕ ПОДАЧИ? СРОКИ И ВЫПЛАТЫ</h2>
+        <div class="card">
+            <p>✅ Решение в течение 10 рабочих дней. Субсидия начисляется <strong>с месяца подачи</strong> (перерасчёт за прошлые месяцы невозможен, поэтому не откладывайте!). Перечисляют на счёт или почтой.</p>
+            <p>🔄 <strong>Каждые 6 месяцев</strong> нужно подтверждать доходы и подавать новое заявление — через Госуслуги без посещения МФЦ.</p>
+            <p>📌 Размер: стандарт стоимости ЖКУ − 22% от дохода семьи (для многодетных регион может снижать до 10%). Точную сумму рассчитают в соцзащите.</p>
+        </div>
+    </section>
+
+    <!-- Мифы -->
+    <section id="myths">
+        <h2>🌀 МИФЫ И ПРАВДА</h2>
+        <div class="card">
+            <div class="myth-item"><span class="myth-question">❌ Миф: «Меня проверят, как я живу»</span><br><span class="myth-answer">✅ Нет. Субсидия — это ваше право по закону, а не проверка бытовых условий. Никаких комиссий в квартире.</span></div>
+            <div class="myth-item"><span class="myth-question">❌ Миф: «Нужно подавать заново каждый год»</span><br><span class="myth-answer">✅ Да, каждые 6 месяцев, но онлайн — просто, через Госуслуги даже без визита в МФЦ.</span></div>
+            <div class="myth-item"><span class="myth-question">❌ Миф: «Если есть долг по ЖКХ — откажут»</span><br><span class="myth-answer">✅ Заключите соглашение о реструктуризации — отказ маловероятен.</span></div>
+            <div class="myth-item"><span class="myth-question">❌ Миф: «Только для неработающих»</span><br><span class="myth-answer">✅ Нет, работающие многодетные с доходом ниже ПМ также имеют право.</span></div>
+        </div>
+    </section>
+
+    <!-- Видео -->
+    <section>
+        <h2>🎥 ВИДЕОИНСТРУКЦИЯ (60 сек)</h2>
+        <div class="video-wrapper">
+            <video controls preload="metadata" aria-label="Короткое видео о субсидии для многодетных семей">
+                <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                <track kind="subtitles" label="Русские субтитры" srclang="ru" default>
+                Ваш браузер не поддерживает видео.
+            </video>
+        </div>
+        <p><small>📢 Субтитры доступны — кнопка CC. Кто имеет право, как подать, пример суммы.</small></p>
+    </section>
+
+    <!-- Контакты и QR-код (на каждой странице) -->
+    <section id="contacts">
+        <h2>📞 КОНТАКТЫ И ГОРЯЧАЯ ЛИНИЯ</h2>
+        <div class="footer-contacts">
+            <p>🏢 МФЦ региона: <strong>8-800-200-10-10</strong> (доб. 122)</p>
+            <p>📞 Отдел соцзащиты: <strong>8 (495) 539-33-33</strong> (горячая линия по субсидиям)</p>
+            <p>🌐 <a href="https://www.gosuslugi.ru" target="_blank" rel="noopener">🔗 Подать заявление через ГОСУСЛУГИ</a></p>
+            <p>📍 Адрес: г. Регион, ул. Цифровая, 18 (МФЦ "Платформа")</p>
+            <div style="margin-top: 1.5rem;">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath fill='%23FF4D6D' d='M20,20 h25 v25 h-25 z M30,30 h5 v5 h-5 z M40,30 h5 v5 h-5 z M30,40 h5 v5 h-5 z M50,20 h25 v25 h-25 z M60,30 h5 v5 h-5 z M70,30 h5 v5 h-5 z M60,40 h5 v5 h-5 z M20,55 h25 v25 h-25 z M30,65 h5 v5 h-5 z M40,65 h5 v5 h-5 z M30,75 h5 v5 h-5 z M55,55 h25 v25 h-25 z M65,65 h5 v5 h-5 z M75,65 h5 v5 h-5 z M65,75 h5 v5 h-5 z'/%3E%3C/svg%3E" alt="QR-код нео-стиль" class="qr-img">
+                <p>⚡ QR-код на всех страницах — быстрая ссылка на портал / памятка</p>
+            </div>
+        </div>
+    </section>
+    <hr>
+    <p style="text-align: center; font-size: 0.9rem; opacity: 0.7;">© Цифровой куратор МФЦ | Нео-проект для многодетных семей. Данные региона: ПМ 18 742 ₽, ФЗ-178</p>
+</main>
+
+<script>
+    // Чек-лист интерактивный
+    let childValid = false, areaValid = false, incomeValid = false;
+    function updateRightCheck() {
+        const resultDiv = document.getElementById('rightResult');
+        if (childValid && areaValid && incomeValid) {
+            resultDiv.innerHTML = '🎉✨ ПОЗДРАВЛЯЕМ! Вы имеете полное право на субсидию ЖКХ. Собирайте документы и подавайте заявление! ✨🎉';
+            resultDiv.style.background = "rgba(0,255,200,0.2)";
+        } else if (childValid && (areaValid || incomeValid)) {
+            resultDiv.innerHTML = '⚠️ Многодетная семья, но проверьте площадь и доход. Рекомендуем консультацию в МФЦ или ЦСЗН.';
+            resultDiv.style.background = "rgba(255,200,100,0.2)";
+        } else {
+            resultDiv.innerHTML = '🔍 Сейчас право не подтверждено: нужно 3+ детей, доход ниже ПМ и площадь в норме. Проконсультируйтесь, возможны льготные исключения.';
+            resultDiv.style.background = "rgba(255,80,80,0.15)";
+        }
+    }
+    document.querySelectorAll('[data-child]').forEach(btn => btn.addEventListener('click', (e) => { childValid = (e.target.getAttribute('data-child') === '3'); updateRightCheck(); }));
+    document.querySelectorAll('[data-area]').forEach(btn => btn.addEventListener('click', (e) => { areaValid = (e.target.getAttribute('data-area') === 'norm'); updateRightCheck(); }));
+    document.querySelectorAll('[data-income]').forEach(btn => btn.addEventListener('click', (e) => { incomeValid = (e.target.getAttribute('data-income') === 'low'); updateRightCheck(); }));
+
+    // Калькулятор дохода
+    const calcBtn = document.getElementById('calcIncomeBtn');
+    const familyCountInput = document.getElementById('familyCount');
+    const totalIncomeInput = document.getElementById('totalIncome6m');
+    const incomeResultDiv = document.getElementById('incomeResult');
+    const PM = 18742;
+    function calculateIncome() {
+        let fam = parseInt(familyCountInput.value) || 1;
+        let total = parseFloat(totalIncomeInput.value) || 0;
+        let avgMonth = total / 6;
+        let perCapita = avgMonth / fam;
+        let eligible = perCapita < PM;
+        incomeResultDiv.innerHTML = `<strong>📊 Среднедушевой доход:</strong> ${perCapita.toFixed(2)} ₽/мес. <br>🔹 Прожиточный минимум: ${PM} ₽.<br><span style="color:${eligible ? '#9effcf' : '#FFB3B3'}">${eligible ? '✅ ДОСТАТОЧНО НИЗКИЙ → ЕСТЬ ПРАВО НА СУБСИДИЮ' : '❌ Доход выше ПМ, но для многодетных возможны дополнительные меры поддержки. Обратитесь в соцзащиту.'}</span><br><small>⚡ Если вы безработный — встаньте на биржу труда, это повысит шансы.</small>`;
+    }
+    calcBtn.addEventListener('click', calculateIncome);
+    calculateIncome();
+</script>
+</body>
+</html>
